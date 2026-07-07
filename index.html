@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Responsive weather dashboard SPA in vanilla JavaScript — multi-city, trend charts, and offline caching."
+    />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9B%85%3C/text%3E%3C/svg%3E"
+    />
+    <!-- Apply the persisted theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          var t =
+            localStorage.getItem('weather-dashboard.theme') ||
+            (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="app-header">
+      <div class="app-header-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">⛅</span>
+          <div>
+            <h1 class="brand-title">Weather Dashboard</h1>
+            <p class="brand-tagline">Multi-city forecasts, trends &amp; offline caching</p>
+          </div>
+        </div>
+        <div class="header-controls">
+          <span id="provider-badge" class="provider-badge" title="Active data provider"></span>
+          <button id="unit-toggle" class="pill-btn" type="button" aria-label="Toggle temperature unit">°C</button>
+          <button id="theme-toggle" class="pill-btn" type="button" aria-label="Toggle theme">🌙</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="app-main">
+      <section class="toolbar" aria-label="Add a city">
+        <div id="search-mount"></div>
+      </section>
+
+      <div id="status-banner" class="banner" role="status" hidden></div>
+
+      <section id="empty-state" class="empty-state" hidden>
+        <div class="empty-illustration" aria-hidden="true">🗺️</div>
+        <h2>No cities yet</h2>
+        <p>Search above to add your first city and start tracking the weather.</p>
+      </section>
+
+      <section id="city-grid" class="city-grid" aria-label="Tracked cities" aria-live="polite"></section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Built with vanilla JavaScript &amp; ES modules — no framework, no build step. Data provider is pluggable
+        (bundled offline sample data by default; Open-Meteo adapter available).
+      </p>
+    </footer>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
