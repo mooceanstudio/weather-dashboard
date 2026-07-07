@@ -1,0 +1,29 @@
+{
+  "name": "weather-dashboard",
+  "version": "1.0.0",
+  "description": "Responsive weather dashboard SPA in vanilla JavaScript — multi-city, charts, and offline caching.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "dev": "node scripts/serve.js",
+    "test": "node --test",
+    "check": "node scripts/check.js"
+  },
+  "keywords": [
+    "weather",
+    "dashboard",
+    "spa",
+    "vanilla-js",
+    "es-modules",
+    "canvas",
+    "svg",
+    "offline",
+    "open-meteo"
+  ],
+  "author": "mooceanstudio",
+  "license": "MIT"
+}
